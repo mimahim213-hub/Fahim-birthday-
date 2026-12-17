@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5"><title>A Little Birthday Surprise</title>
+<style>
+:root{--pink:#ff8fb1;--rose:#f76f9c;--ink:#563b50;--cream:#fff9fc;--lav:#eee7ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#ffe1ec,transparent 32%),radial-gradient(circle at 90% 20%,#e9e1ff,transparent 30%),linear-gradient(135deg,#fff8fb,#fff0f5);overflow-x:hidden}.wrap{width:min(92%,620px);margin:32px auto;padding:18px}.card{background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #d88eae30;border-radius:28px;padding:clamp(22px,5vw,42px);text-align:center;backdrop-filter:blur(8px)}.tag{display:inline-block;background:#ffe3ed;color:#b64f78;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.08em}.hero{font-size:clamp(46px,12vw,76px);margin:12px 0 2px;filter:drop-shadow(0 6px 5px #f6b4ca55)}h1{font-size:clamp(30px,8vw,46px);line-height:1.1;margin:8px 0 12px;color:#bd5b83}p{line-height:1.65}.muted{color:#92798b}.btn{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(120deg,#ff91b5,#d8a5ff);color:white;font-weight:800;font-size:15px;box-shadow:0 8px 18px #df8fb844;cursor:pointer;margin:8px 4px}.btn:active{transform:scale(.98)}.secondary{background:#fff0f6;color:#b64f78;box-shadow:none;border:1px solid #ffd3e2}.hidden{display:none}.letter{background:#fff8fc;border:1px dashed #f3a8c2;border-radius:20px;padding:20px;text-align:left;margin:20px 0}.letter h2{color:#bd5b83;text-align:center}textarea{width:100%;min-height:125px;border:1.5px solid #f2bfd1;border-radius:16px;padding:14px;font:inherit;color:var(--ink);resize:vertical;background:#fffafd;outline:none}textarea:focus{border-color:#d68de9;box-shadow:0 0 0 3px #ead9f7}label{display:block;text-align:left;font-weight:700;margin:18px 0 8px}.reply{margin-top:14px;background:#f8f1ff;padding:14px;border-radius:14px;white-space:pre-wrap;text-align:left}.footer{font-size:12px;color:#a58d9d;margin-top:22px}.float{position:fixed;pointer-events:none;opacity:.55;animation:drift 8s ease-in-out infinite;font-size:22px}.f1{left:5%;top:16%}.f2{right:7%;top:38%;animation-delay:1s}.f3{left:10%;bottom:12%;animation-delay:2s}.f4{right:10%;bottom:8%;animation-delay:3s}@keyframes drift{50%{transform:translateY(-18px) rotate(12deg)}}.confetti{position:fixed;top:-20px;font-size:18px;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="float f1">♡</div><div class="float f2">✿</div><div class="float f3">♡</div><div class="float f4">✧</div>
+<main class="wrap">
+<section class="card" id="welcome">
+ <span class="tag">A LITTLE SURPRISE FOR YOU</span>
+ <div class="hero">🎂</div>
+ <h1>Happy Birthday,<br><span id="friendName">My Friend</span>!</h1>
+ <p class="muted">Someone made a tiny corner of the internet just for you.</p>
+ <button class="btn" onclick="openSurprise()">Open your surprise ✨</button>
+ <p class="footer">Made with care ♡</p>
+</section>
+<section class="card hidden" id="surprise">
+ <span class="tag">JUST FOR YOU</span>
+ <div class="hero">🎀</div>
+ <h1>A little note for you</h1>
+ <div class="letter">
+  <h2>Dear <span id="friendName2">Friend</span>,</h2>
+  <p>Happy Birthday! I hope your day is filled with little joys, warm smiles, lovely surprises, and people who make you feel appreciated.</p>
+  <p>May the year ahead bring you new memories, exciting opportunities, and plenty of reasons to smile. Keep being wonderfully you!</p>
+  <p style="text-align:right">Your friend ♡</p>
+ </div>
+ <h2 style="color:#bd5b83">Now it's your turn!</h2>
+ <p class="muted">Write anything you'd like to say. This message will stay on this page on your device.</p>
+ <label for="reply">Your little message</label>
+ <textarea id="reply" maxlength="1000" placeholder="Type your message here..."></textarea>
+ <button class="btn" onclick="saveReply()">Save my message 💌</button>
+ <div id="saved" class="reply hidden" aria-live="polite"></div>
+ <button class="btn secondary" onclick="backToTop()">Back to the beginning</button>
+ <p class="footer">This is a small birthday page made with care ♡</p>
+</section>
+</main>
+<script>
+// Personalize these two values before sharing the page.
+const FRIEND_NAME = "Fahim";
+document.getElementById('friendName').textContent = FRIEND_NAME;
+document.getElementById('friendName2').textContent = FRIEND_NAME;
+function openSurprise(){document.getElementById('welcome').classList.add('hidden');document.getElementById('surprise').classList.remove('hidden');confetti();window.scrollTo({top:0,behavior:'smooth'});}
+function saveReply(){const value=document.getElementById('reply').value.trim();const box=document.getElementById('saved');if(!value){box.textContent='Write a little message first!';box.classList.remove('hidden');return;}box.textContent='Your message: '+value+'\n\nThanks for sharing! ♡';box.classList.remove('hidden');try{localStorage.setItem('birthdayReply',value);}catch(e){}}
+function backToTop(){document.getElementById('surprise').classList.add('hidden');document.getElementById('welcome').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function confetti(){const bits=['✦','♡','✿','•'];for(let i=0;i<28;i++){const el=document.createElement('span');el.className='confetti';el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4000);}}
+</script>
+</body></html>
